@@ -8,6 +8,7 @@ interface Message {
 }
 
 import { GoogleGenAI } from "@google/genai";
+import { cleanEnv } from "@/lib/utils";
 
 const KITCHEN_KNOWLEDGE_PROMPT = `
 You are the CAN_AI_COOK AI Kitchen Companion, a world-class culinary expert and app assistant.
@@ -45,7 +46,7 @@ export default function AIChatCompanion() {
     setIsLoading(true);
 
     try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+      const apiKey = cleanEnv(import.meta.env.VITE_GEMINI_API_KEY);
       
       if (!apiKey) {
         // Fallback if user hasn't added the key yet
@@ -94,7 +95,7 @@ export default function AIChatCompanion() {
           config: { systemInstruction: KITCHEN_KNOWLEDGE_PROMPT }
         });
       } catch (err: any) {
-        const fallbackKey = import.meta.env.VITE_GEMINI_API_KEY_SECONDARY;
+        const fallbackKey = cleanEnv(import.meta.env.VITE_GEMINI_API_KEY_SECONDARY);
         if (fallbackKey) {
           const fallbackAi = new GoogleGenAI({ apiKey: fallbackKey });
           response = await fallbackAi.models.generateContent({

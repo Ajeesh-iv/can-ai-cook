@@ -1,7 +1,8 @@
 import { Client, Account } from 'appwrite';
+import { cleanEnv } from '@/lib/utils';
 
-const APPWRITE_ENDPOINT = import.meta.env.VITE_APPWRITE_ENDPOINT;
-const APPWRITE_PROJECT_ID = import.meta.env.VITE_APPWRITE_PROJECT_ID;
+const APPWRITE_ENDPOINT = cleanEnv(import.meta.env.VITE_APPWRITE_ENDPOINT);
+const APPWRITE_PROJECT_ID = cleanEnv(import.meta.env.VITE_APPWRITE_PROJECT_ID);
 
 export const client = new Client()
     .setEndpoint(APPWRITE_ENDPOINT)
