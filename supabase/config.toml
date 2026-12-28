@@ -1,0 +1,9 @@
+project_id = "compass-kitchen-auth"
+project_number = "69298660270"
+[functions.suggest-dish]
+verify_jwt = false
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
